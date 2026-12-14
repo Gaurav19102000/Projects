@@ -1,0 +1,39 @@
+def second_largest(numbers):
+    numbers = numbers.sorted(set(numbers))
+
+    return numbers[-2]
+
+# optimize approach
+
+def second_largest(numbers):
+    largest = float('-inf')
+    second = float('-inf')
+
+    for nums in numbers:
+        if nums > largest:
+            second = largest
+            largest = nums
+        elif nums > second and nums != largest:
+             second = nums
+    
+
+    if second == float('-inf'):
+        return None
+    
+    else:
+        return second 
+    
+
+
+#     #Whenever you get a question like:
+# - Find the largest and second largest.
+# - Find the smallest and second smallest.
+# - Find the third-largest number.
+# - Find the maximum and minimum without sorting.
+
+# The easiest way to remember:
+# - New champion arrives → Previous champion becomes runner-up.
+# - Number beats runner-up but not champion → It becomes runner-up.
+# - Duplicate champion arrives → Ignore it.
+
+ 
